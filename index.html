@@ -1,194 +1,1058 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SKYNET V58 - GITHUB READY</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
-    <style>
-        body { background-color: #000; color: #fff; font-family: 'Verdana', sans-serif; margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; touch-action: none; }
-        .toolbar { background: #050505; border-bottom: 2px solid #333; padding: 10px; display: flex; align-items: center; justify-content: space-between; height: 60px; flex-shrink: 0; }
-        .live-price { font-size: 1.3rem; font-weight: bold; font-family: monospace; color: #00ff41; }
-        .main-scroll { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-        .chart-section { min-width: 100vw; height: 100%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; }
-        .chart-container { flex: 1; position: relative; background: #000; }
-        .hud-tag { position: absolute; top: 45px; left: 15px; pointer-events: none; background: rgba(0,0,0,0.85); border-left: 4px solid #00ff41; padding: 10px 15px; border-radius: 6px; z-index: 10; border: 1px solid #444; }
-        .time-label { position: absolute; top: 15px; left: 15px; font-size: 0.9rem; font-weight: 900; color: #00ff41; z-index: 11; }
-        .reset-btn { position: absolute; top: 15px; right: 15px; background: rgba(0, 255, 65, 0.2); border: 1px solid #00ff41; color: #00ff41; padding: 8px 15px; font-size: 0.75rem; cursor: pointer; z-index: 1000; border-radius: 5px; font-weight: bold; }
-        .val-atual { color: #00ff41; font-weight: 900; font-size: 1.2rem; }
-        .val-conv { font-weight: 900; font-size: 1rem; margin-top: 4px; }
-        .dif-text { font-size: 0.8rem; color: #aaa; margin-top: 2px; }
-        #symbol { background: #111; border: 1px solid #555; color: #fff; padding: 8px; width: 80px; text-align: center; font-size: 1rem; border-radius: 5px; }
-        .scan-btn { background: #00ff41; color: #000; border: none; padding: 8px 15px; font-weight: 900; margin-left: 8px; border-radius: 5px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Recuperação Alice" />
+  <meta name="theme-color" content="#020617" />
+  <title>Recuperação • Alice (9º Ano)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Esconder barra de rolagem horizontal em carrosséis mantendo o toque fluido */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Suavizar toque no iOS */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+  </style>
 </head>
-<body>
-    <div class="toolbar">
-        <div style="line-height:1"><div style="font-size:1.1rem; font-weight:900;">SKYNET</div><div style="font-size:0.6rem; color:#00ff41; font-weight:900;">V58 GITHUB</div></div>
-        <div style="display:flex; align-items:center;">
-            <input type="text" id="symbol" value="BTCBRL">
-            <button class="scan-btn" onclick="startSystem()">SCAN</button>
+<body class="min-h-screen bg-slate-950 text-slate-100 pb-28 sm:pb-16 selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+  <!-- HEADER COMPACTO MOBILE-FIRST (OTIMIZADO PARA IPHONE) -->
+  <header class="bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 border-b border-slate-800/90 text-white pt-4 pb-4 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto space-y-3.5">
+      <!-- Linha Superior -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 shadow-inner">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+                9º Ano • 2026
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                5 Provas
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white truncate mt-0.5">
+              Recuperação • Alice
+            </h1>
+          </div>
         </div>
-        <div class="live-price" id="mainPrice">LOADING...</div>
+
+        <!-- Badge de Progresso -->
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl px-3 py-2 text-right shrink-0 shadow-sm">
+          <div class="flex items-baseline justify-end gap-1">
+            <span id="header-percent" class="text-lg font-black text-emerald-400 leading-none">0%</span>
+          </div>
+          <span id="header-count" class="text-[10px] text-slate-400 font-medium block mt-0.5">0/21 temas</span>
+          <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+            <div id="header-bar" class="h-full bg-gradient-to-r from-indigo-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTA DA COORDENAÇÃO -->
+      <button
+        type="button"
+        onclick="goToExtraAlert()"
+        class="w-full text-left bg-amber-950/60 active:scale-[0.99] transition border border-amber-500/45 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm cursor-pointer"
+      >
+        <div class="flex items-start gap-2.5 min-w-0">
+          <div class="p-1.5 bg-amber-400 text-slate-950 rounded-xl shrink-0 mt-0.5">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs leading-snug min-w-0">
+            <p class="font-extrabold text-amber-300">
+              Aviso da Coordenação • Seg 07/12 às 14h
+            </p>
+            <p class="text-slate-200 mt-0.5">
+              +2 aulas extras com <strong class="text-amber-200">Profª Tayane</strong>. Toque para ver →
+            </p>
+          </div>
+        </div>
+      </button>
     </div>
+  </header>
 
-    <div class="main-scroll" id="masterScroll">
-        <div class="chart-section"><div class="time-label">W1 - SEMANAL</div><button class="reset-btn" onclick="resetScale('W')">RESET</button><div class="chart-container"><div class="hud-tag"><div id="targetW" class="val-atual">ATUAL: ---</div><div id="convW" class="val-conv">CONV: ---</div><div id="diffW" class="dif-text">DIF: ---</div></div><canvas id="chartW"></canvas></div></div>
-        <div class="chart-section"><div class="time-label">D1 - DIÁRIO</div><button class="reset-btn" onclick="resetScale('D')">RESET</button><div class="chart-container"><div class="hud-tag"><div id="targetD" class="val-atual">ATUAL: ---</div><div id="convD" class="val-conv">CONV: ---</div><div id="diffD" class="dif-text">DIF: ---</div></div><canvas id="chartD"></canvas></div></div>
-        <div class="chart-section"><div class="time-label">H4 - 4 HORAS</div><button class="reset-btn" onclick="resetScale('4')">RESET</button><div class="chart-container"><div class="hud-tag"><div id="target4" class="val-atual">ATUAL: ---</div><div id="conv4" class="val-conv">CONV: ---</div><div id="diff4" class="dif-text">DIF: ---</div></div><canvas id="chart4"></canvas></div></div>
+  <!-- NAVEGAÇÃO DESKTOP -->
+  <nav class="hidden sm:block sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-6 py-2 flex gap-2">
+      <button onclick="switchTab('dashboard')" id="desk-tab-dashboard" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-indigo-600 text-white">
+        <i data-lucide="home" class="w-4 h-4"></i> Resumo
+      </button>
+      <button onclick="switchTab('conteudos')" id="desk-tab-conteudos" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="book-open" class="w-4 h-4"></i> <span id="desk-conteudos-label">Assuntos (0/21)</span>
+      </button>
+      <button onclick="switchTab('cronograma')" id="desk-tab-cronograma" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="calendar" class="w-4 h-4"></i> Horários
+      </button>
+      <button onclick="switchTab('plano')" id="desk-tab-plano" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="sparkles" class="w-4 h-4"></i> Roteiro
+      </button>
     </div>
+  </nav>
 
-    <script>
-        let charts = {}, hists = { W: [], D: [], '4': [] };
-        let ws;
-        const colors = ['#00FFFF', '#FF00FF', '#FFFF00', '#FF8C00'];
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="app-content" class="max-w-3xl mx-auto px-4 sm:px-6 mt-5"></main>
 
-        function resetScale(key) {
-            const chart = charts[key];
-            if(!chart) return;
-            chart.options.scales.x.min = undefined; chart.options.scales.x.max = undefined;
-            chart.options.scales.y.min = undefined; chart.options.scales.y.max = undefined;
-            chart.update();
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR ESTILO IPHONE (TAB BAR FIXA) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 px-2 pt-1.5 pb-4 shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button type="button" onclick="switchTab('dashboard')" id="mob-tab-dashboard" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-indigo-400 bg-indigo-500/10">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-1">Provas</span>
+      </button>
+
+      <button type="button" onclick="switchTab('conteudos')" id="mob-tab-conteudos" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-slate-400">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-1">Assuntos</span>
+        <span id="mob-badge-count" class="absolute top-1 right-2.5 text-[9px] font-black px-1.5 rounded-full bg-emerald-500 text-slate-950">0/21</span>
+      </button>
+
+      <button type="button" onclick="switchTab('cronograma')" id="mob-tab-cronograma" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-slate-400">
+        <i data-lucide="calendar" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-1">Horários</span>
+      </button>
+
+      <button type="button" onclick="switchTab('plano')" id="mob-tab-plano" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-slate-400">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-1">Roteiro</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // DADOS ESTRUTURADOS E EXATOS DO CRONOGRAMA DA ALICE (5 MATÉRIAS)
+    // =========================================================================
+    const SUBJECTS_DATA = [
+      {
+        id: 'geografia',
+        name: 'Geografia',
+        examDate: 'Sexta-feira, 11/12',
+        examTime: '07h00',
+        theme: {
+          bg: 'bg-emerald-950/50',
+          border: 'border-emerald-800/70',
+          text: 'text-emerald-300',
+          badge: 'bg-emerald-900/80 text-emerald-200 border-emerald-700',
+          accent: 'bg-emerald-500'
+        },
+        topics: [
+          { id: 'geo-1', text: 'Módulo 02 – Europa e Federação Russa (págs. 64 a 127)' },
+          { id: 'geo-2', text: 'Módulo 03 – Oriente Médio (págs. 4 a 47)' },
+          { id: 'geo-3', text: 'Módulo 03 – Os Gigantes Emergentes: Índia e China (págs. 92 a 129)' },
+          { id: 'geo-4', text: 'Módulo 04 – Japão (págs. 4 a 47)' }
+        ]
+      },
+      {
+        id: 'portugues',
+        name: 'Língua Portuguesa',
+        examDate: 'Terça-feira, 15/12',
+        examTime: '07h50',
+        theme: {
+          bg: 'bg-blue-950/50',
+          border: 'border-blue-800/70',
+          text: 'text-blue-300',
+          badge: 'bg-blue-900/80 text-blue-200 border-blue-700',
+          accent: 'bg-blue-500'
+        },
+        topics: [
+          { id: 'port-1', text: 'Figuras de linguagem – Módulo 1 (págs. 31 a 38)' },
+          { id: 'port-2', text: 'Orações subordinadas (substantivas, adjetivas e adverbiais) – Módulo 2 (págs. 45 a 53 e 107 a 119)' },
+          { id: 'port-3', text: 'Regência verbal – Módulo 3 (págs. 17 a 26)' },
+          { id: 'port-4', text: 'Crase – Módulo 3 (págs. 27 a 45)' },
+          { id: 'port-5', text: 'Interpretação de texto' }
+        ]
+      },
+      {
+        id: 'fisica',
+        name: 'Física',
+        examDate: 'Terça-feira, 15/12',
+        examTime: '14h00',
+        theme: {
+          bg: 'bg-violet-950/50',
+          border: 'border-violet-800/70',
+          text: 'text-violet-300',
+          badge: 'bg-violet-900/80 text-violet-200 border-violet-700',
+          accent: 'bg-violet-500'
+        },
+        topics: [
+          { id: 'fis-1', text: 'Ondas mecânicas e eletromagnéticas' },
+          { id: 'fis-2', text: 'Equação de onda' }
+        ]
+      },
+      {
+        id: 'matematica',
+        name: 'Matemática',
+        examDate: 'Quarta-feira, 16/12',
+        examTime: '07h50',
+        theme: {
+          bg: 'bg-rose-950/50',
+          border: 'border-rose-800/70',
+          text: 'text-rose-300',
+          badge: 'bg-rose-900/80 text-rose-200 border-rose-700',
+          accent: 'bg-rose-500'
+        },
+        topics: [
+          { id: 'mat-1', text: 'Função do 1º grau: lei de formação, coeficientes, raízes e gráficos' },
+          { id: 'mat-2', text: 'Equação do 2º grau: equações completas e incompletas, discriminante e raízes' },
+          { id: 'mat-3', text: 'Função do 2º grau: valor numérico, raízes, coeficientes e análise de gráficos' },
+          { id: 'mat-4', text: 'Relações métricas no triângulo retângulo' },
+          { id: 'mat-5', text: 'Teorema de Pitágoras' },
+          { id: 'mat-6', text: 'Trigonometria no triângulo retângulo: seno, cosseno e tangente' },
+          { id: 'mat-7', text: 'Resolução de situações-problema envolvendo os conteúdos estudados' },
+          { id: 'mat-8', text: 'Módulos e capítulos: Volume 2 – Frente A – Cap. 3; Volume 2 – Frente B – Cap. 3 e Cap. 4' }
+        ]
+      },
+      {
+        id: 'quimica',
+        name: 'Química',
+        examDate: 'Quinta-feira, 17/12',
+        examTime: '07h50',
+        theme: {
+          bg: 'bg-teal-950/50',
+          border: 'border-teal-800/70',
+          text: 'text-teal-300',
+          badge: 'bg-teal-900/80 text-teal-200 border-teal-700',
+          accent: 'bg-teal-500'
+        },
+        topics: [
+          { id: 'qui-1', text: 'Sistemas químicos: substâncias e misturas, estados de agregação e transformações de estado – Módulo 1' },
+          { id: 'qui-2', text: 'Tabela periódica: átomos, íons e propriedades periódicas – Módulo 2' }
+        ]
+      }
+    ];
+
+    const DAILY_SCHEDULE = [
+      {
+        date: '04/12',
+        dayName: 'Sexta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h00', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '07h50', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '11h30', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h00', period: 'Vespertino', subjectId: 'fisica', title: 'Física', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h50', period: 'Vespertino', subjectId: 'quimica', title: 'Química', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '07/12',
+        dayName: 'Segunda-feira',
+        hasCoordinationAlert: true,
+        events: [
+          { time: '07h50', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          {
+            time: '14h00',
+            period: 'Vespertino',
+            subjectId: 'extra',
+            title: 'Aulas extras com Profª Tayane (2 aulas)',
+            type: 'extra',
+            detail: 'Adicionado pela Coordenação Pedagógica'
+          },
+          { time: '14h50', period: 'Vespertino', subjectId: 'quimica', title: 'Química', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '08/12',
+        dayName: 'Terça-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h00', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'fisica', title: 'Física', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '11h30', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '09/12',
+        dayName: 'Quarta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h00', period: 'Matutino', subjectId: 'fisica', title: 'Física', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '10h40', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '10/12',
+        dayName: 'Quinta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h00', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '07h50', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'geografia', title: 'Geografia', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '10h40', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h00', period: 'Vespertino', subjectId: 'quimica', title: 'Química', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '11/12',
+        dayName: 'Sexta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h00', period: 'Matutino', subjectId: 'geografia', title: 'PROVA DE GEOGRAFIA', type: 'prova', detail: 'Avaliação Final • Chegar com antecedência' },
+          { time: '08h40', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '10h40', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h00', period: 'Vespertino', subjectId: 'fisica', title: 'Física', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '14/12',
+        dayName: 'Segunda-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h50', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '08h40', period: 'Matutino', subjectId: 'portugues', title: 'Língua Portuguesa', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '10h40', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h00', period: 'Vespertino', subjectId: 'quimica', title: 'Química', type: 'aula', detail: 'Estudo Dirigido' }
+        ]
+      },
+      {
+        date: '15/12',
+        dayName: 'Terça-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h50', period: 'Matutino', subjectId: 'portugues', title: 'PROVA DE LÍNGUA PORTUGUESA', type: 'prova', detail: 'Avaliação Final • Turno Matutino (Prova Dupla #1)' },
+          { time: '09h50', period: 'Matutino', subjectId: 'matematica', title: 'Matemática', type: 'aula', detail: 'Estudo Dirigido' },
+          { time: '14h00', period: 'Vespertino', subjectId: 'fisica', title: 'PROVA DE FÍSICA', type: 'prova', detail: 'Avaliação Final • Turno Vespertino (Prova Dupla #2)' }
+        ]
+      },
+      {
+        date: '16/12',
+        dayName: 'Quarta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h50', period: 'Matutino', subjectId: 'matematica', title: 'PROVA DE MATEMÁTICA', type: 'prova', detail: 'Avaliação Final • Tarde livre após a prova!' }
+        ]
+      },
+      {
+        date: '17/12',
+        dayName: 'Quinta-feira',
+        hasCoordinationAlert: false,
+        events: [
+          { time: '07h50', period: 'Matutino', subjectId: 'quimica', title: 'PROVA DE QUÍMICA', type: 'prova', detail: 'Última Avaliação Final • Turno Matutino' }
+        ]
+      }
+    ];
+
+    const HOME_STUDY_PLAN = [
+      {
+        phase: 'Etapa 1 • Foco Total em Geografia (Primeira Prova: 11/12)',
+        dates: '04/12 a 10/12',
+        badge: 'Prioridade Máxima',
+        badgeColor: 'bg-emerald-950 text-emerald-300 border-emerald-700',
+        tasks: [
+          { id: 'plan-1', subject: 'Geografia', text: 'Revisar Módulo 02 (Europa e Federação Russa, págs. 64–127) fazendo resumo dos mapas e conflitos.' },
+          { id: 'plan-2', subject: 'Geografia', text: 'Estudar Módulo 03 (Oriente Médio, págs. 4–47) e (Índia e China, págs. 92–129).' },
+          { id: 'plan-3', subject: 'Geografia', text: 'Concluir Módulo 04 (Japão, págs. 4–47) e revisar exercícios na quinta (10/12) à tarde/noite.' },
+          { id: 'plan-4', subject: 'Matemática & Física', text: 'Aproveitar as tardes livres de terça (08/12) e quarta (09/12) para adiantar listas de Funções e Ondas.' }
+        ]
+      },
+      {
+        phase: 'Etapa 2 • Maratona Português & Física (Único dia com prova dupla: 15/12)',
+        dates: '11/12 (tarde) a 14/12',
+        badge: 'Prova Dupla',
+        badgeColor: 'bg-blue-950 text-blue-300 border-blue-700',
+        tasks: [
+          { id: 'plan-5', subject: 'Língua Portuguesa', text: 'Revisar Orações Subordinadas (Mód. 2, págs. 45–53 e 107–119) e Figuras de Linguagem (Mód. 1, págs. 31–38) no sábado (12/12).' },
+          { id: 'plan-6', subject: 'Língua Portuguesa', text: 'Treinar regras de Crase e Regência Verbal (Mód. 3, págs. 17–45) no domingo (13/12).' },
+          { id: 'plan-7', subject: 'Física', text: 'Diferenciar ondas mecânicas x eletromagnéticas e praticar cálculos com a Equação Fundamental da Onda (v = λ·f).' },
+          { id: 'plan-8', subject: 'Véspera (14/12)', text: 'Revisão leve na segunda à noite: fórmulas de Física + tabela de conectivos e crase de Português.' }
+        ]
+      },
+      {
+        phase: 'Etapa 3 • Foco Exclusivo em Matemática (Prova única dia 16/12 às 07h50)',
+        dates: '15/12 (após 16h)',
+        badge: 'Foco Único',
+        badgeColor: 'bg-rose-950 text-rose-300 border-rose-700',
+        tasks: [
+          { id: 'plan-9', subject: 'Matemática', text: 'Revisar fórmulas de Função do 1º e 2º graus (Bhaskara, discriminante, vértice e análise de gráficos).' },
+          { id: 'plan-10', subject: 'Matemática', text: 'Revisar Relações métricas no triângulo retângulo, Teorema de Pitágoras e Trigonometria (seno, cosseno e tangente).' },
+          { id: 'plan-11', subject: 'Matemática', text: 'Refazer os exercícios-modelo do Volume 2 (Frente A – Cap. 3; Frente B – Caps. 3 e 4).' }
+        ]
+      },
+      {
+        phase: 'Etapa 4 • Reta Final: Química (Tarde livre em 16/12 -> Prova 17/12)',
+        dates: '16/12 (tarde e noite)',
+        badge: 'Fechamento',
+        badgeColor: 'bg-teal-950 text-teal-300 border-teal-700',
+        tasks: [
+          { id: 'plan-12', subject: 'Química', text: 'Revisar Módulo 1: sistemas químicos, substâncias e misturas, estados de agregação e transformações de estado.' },
+          { id: 'plan-13', subject: 'Química', text: 'Revisar Módulo 2: tabela periódica, estrutura de átomos, íons e propriedades periódicas.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO E PERSISTÊNCIA (LOCALSTORAGE)
+    // =========================================================================
+    let state = {
+      activeTab: 'dashboard',
+      completedTopics: {},
+      completedPlanTasks: {},
+      subjectNotes: {},
+      expandedSubjects: {
+        geografia: true,
+        portugues: true,
+        fisica: true,
+        matematica: true,
+        quimica: true
+      },
+      scheduleSubjectFilter: 'all',
+      scheduleTypeFilter: 'all',
+      topicSearch: '',
+      selectedSubjectTab: 'all'
+    };
+
+    function loadState() {
+      try {
+        const t = localStorage.getItem('alice_recuperacao_9ano_v2_topics');
+        const p = localStorage.getItem('alice_recuperacao_9ano_v2_plan');
+        const n = localStorage.getItem('alice_recuperacao_9ano_v2_notes');
+        if (t) state.completedTopics = JSON.parse(t);
+        if (p) state.completedPlanTasks = JSON.parse(p);
+        if (n) state.subjectNotes = JSON.parse(n);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('alice_recuperacao_9ano_v2_topics', JSON.stringify(state.completedTopics));
+        localStorage.setItem('alice_recuperacao_9ano_v2_plan', JSON.stringify(state.completedPlanTasks));
+        localStorage.setItem('alice_recuperacao_9ano_v2_notes', JSON.stringify(state.subjectNotes));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function getStats() {
+      let totalTopics = 0;
+      let doneTopics = 0;
+
+      const perSubject = SUBJECTS_DATA.map((subj) => {
+        const total = subj.topics.length;
+        const done = subj.topics.filter((t) => state.completedTopics[t.id]).length;
+        totalTopics += total;
+        doneTopics += done;
+        return {
+          ...subj,
+          total,
+          done,
+          percent: total > 0 ? Math.round((done / total) * 100) : 0
+        };
+      });
+
+      const overallPercent = totalTopics > 0 ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      const totalPlan = HOME_STUDY_PLAN.reduce((acc, g) => acc + g.tasks.length, 0);
+      const donePlan = HOME_STUDY_PLAN.reduce(
+        (acc, g) => acc + g.tasks.filter((t) => state.completedPlanTasks[t.id]).length,
+        0
+      );
+
+      return { totalTopics, doneTopics, overallPercent, perSubject, totalPlan, donePlan };
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // AÇÕES INTERATIVAS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function goToExtraAlert() {
+      state.activeTab = 'cronograma';
+      state.scheduleTypeFilter = 'extra';
+      state.scheduleSubjectFilter = 'all';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function openSubjectFromCard(subjectId) {
+      state.selectedSubjectTab = subjectId;
+      state.activeTab = 'conteudos';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function toggleTopic(topicId) {
+      state.completedTopics[topicId] = !state.completedTopics[topicId];
+      saveState();
+      render();
+    }
+
+    function togglePlanTask(taskId) {
+      state.completedPlanTasks[taskId] = !state.completedPlanTasks[taskId];
+      saveState();
+      render();
+    }
+
+    function toggleExpandSubject(subjectId) {
+      state.expandedSubjects[subjectId] = !state.expandedSubjects[subjectId];
+      render();
+    }
+
+    function updateNote(subjectId, val) {
+      state.subjectNotes[subjectId] = val;
+      saveState();
+    }
+
+    function updateSearch(val) {
+      state.topicSearch = val;
+      renderContentOnly();
+    }
+
+    function selectSubjectFilterTab(id) {
+      state.selectedSubjectTab = id;
+      render();
+    }
+
+    function setScheduleType(type) {
+      state.scheduleTypeFilter = type;
+      render();
+    }
+
+    function setScheduleSubject(subj) {
+      state.scheduleSubjectFilter = subj;
+      render();
+    }
+
+    function resetAllChecks() {
+      state.completedTopics = {};
+      state.completedPlanTasks = {};
+      saveState();
+      render();
+    }
+
+    function getSubjectStyle(subjectId) {
+      if (subjectId === 'extra') {
+        return {
+          bg: 'bg-orange-950/60',
+          border: 'border-orange-700/80',
+          text: 'text-orange-200'
+        };
+      }
+      const found = SUBJECTS_DATA.find((s) => s.id === subjectId);
+      return found ? found.theme : { bg: 'bg-slate-900', border: 'border-slate-800', text: 'text-slate-200' };
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DAS TELAS
+    // =========================================================================
+    function updateHeaderAndNav(stats) {
+      document.getElementById('header-percent').textContent = `${stats.overallPercent}%`;
+      document.getElementById('header-count').textContent = `${stats.doneTopics}/${stats.totalTopics} temas`;
+      document.getElementById('header-bar').style.width = `${stats.overallPercent}%`;
+      document.getElementById('mob-badge-count').textContent = `${stats.doneTopics}/${stats.totalTopics}`;
+      document.getElementById('desk-conteudos-label').textContent = `Assuntos (${stats.doneTopics}/${stats.totalTopics})`;
+
+      const tabs = ['dashboard', 'conteudos', 'cronograma', 'plano'];
+      tabs.forEach((t) => {
+        const mobBtn = document.getElementById(`mob-tab-${t}`);
+        const deskBtn = document.getElementById(`desk-tab-${t}`);
+        if (state.activeTab === t) {
+          mobBtn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-indigo-400 bg-indigo-500/10';
+          deskBtn.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-indigo-600 text-white';
+        } else {
+          mobBtn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-xl transition cursor-pointer text-slate-400';
+          deskBtn.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800';
         }
+      });
+    }
 
-        async function startSystem() {
-            if(ws) ws.close();
-            const symbol = document.getElementById('symbol').value.toUpperCase();
-            
-            // Forçando HTTPS nas chamadas da API
-            const fetchK = async (i) => {
-                const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${i}&limit=500`);
-                const data = await r.json();
-                return data.map(d => ({ x: Number(d[0]), c: parseFloat(d[4]) }));
+    function renderDashboard(stats) {
+      const cardsHtml = stats.perSubject.map((subj, idx) => `
+        <button
+          type="button"
+          onclick="openSubjectFromCard('${subj.id}')"
+          class="w-full text-left bg-slate-900 active:scale-[0.99] rounded-2xl border ${subj.theme.border} p-4 shadow-sm transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${subj.theme.badge}">
+                ${idx + 1}ª Prova
+              </span>
+              <span class="text-xs font-bold text-slate-300">${subj.examDate}</span>
+            </div>
+            <span class="text-xs font-extrabold text-amber-300 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
+              ⏰ ${subj.examTime}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between mt-2.5">
+            <h3 class="text-lg font-black text-white">${subj.name}</h3>
+            <span class="text-xs font-extrabold ${subj.theme.text}">
+              ${subj.done}/${subj.total} temas (${subj.percent}%)
+            </span>
+          </div>
+
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2.5">
+            <div class="h-full ${subj.theme.accent} rounded-full transition-all duration-300" style="width: ${subj.percent}%"></div>
+          </div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-800">
+              <div class="flex items-center gap-2 text-indigo-400 mb-1">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span class="text-[11px] font-bold uppercase tracking-wider">Provas</span>
+              </div>
+              <p class="text-xl font-black text-white">5 Matérias</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">11/12 até 17/12</p>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-800">
+              <div class="flex items-center gap-2 text-emerald-400 mb-1">
+                <i data-lucide="check-square" class="w-4 h-4"></i>
+                <span class="text-[11px] font-bold uppercase tracking-wider">Estudado</span>
+              </div>
+              <p class="text-xl font-black text-white">
+                ${stats.doneTopics}<span class="text-sm font-normal text-slate-500">/${stats.totalTopics}</span>
+              </p>
+              <p class="text-[11px] text-emerald-400 font-semibold mt-0.5">${stats.overallPercent}% concluído</p>
+            </div>
+          </div>
+
+          <section class="space-y-3">
+            <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-indigo-400"></i>
+              Ordem das 5 Provas (Toque para abrir)
+            </h2>
+            <div class="space-y-3">${cardsHtml}</div>
+          </section>
+
+          <section class="bg-slate-900 border border-indigo-500/35 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2 text-amber-300">
+              <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+              <h3 class="text-sm font-extrabold">Atenção aos dias 15/12 e 16/12:</h3>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="bg-slate-950/80 border border-amber-500/35 rounded-xl p-3">
+                <p class="font-extrabold text-amber-300">📅 Terça (15/12) — Único dia com 2 provas:</p>
+                <p class="text-slate-200 mt-1">• <strong>07h50:</strong> Língua Portuguesa &nbsp;|&nbsp; <strong>14h00:</strong> Física</p>
+              </div>
+              <div class="bg-slate-950/80 border border-emerald-500/35 rounded-xl p-3">
+                <p class="font-extrabold text-emerald-300">🎉 Quarta (16/12) — Tarde Livre!</p>
+                <p class="text-slate-200 mt-1">• <strong>07h50:</strong> Matemática &nbsp;|&nbsp; <strong>Tarde:</strong> Livre para revisar Química</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSubjectCardsHtml(stats) {
+      return stats.perSubject
+        .filter((s) => state.selectedSubjectTab === 'all' || s.id === state.selectedSubjectTab)
+        .map((subj) => {
+          const matchingTopics = subj.topics.filter((t) =>
+            t.text.toLowerCase().includes(state.topicSearch.toLowerCase())
+          );
+          if (state.topicSearch && matchingTopics.length === 0) return '';
+
+          const isExpanded = state.expandedSubjects[subj.id];
+          const topicsHtml = matchingTopics.map((topic) => {
+            const checked = !!state.completedTopics[topic.id];
+            return `
+              <div
+                onclick="toggleTopic('${topic.id}')"
+                class="flex items-start gap-3 p-3.5 rounded-xl border transition active:scale-[0.99] cursor-pointer ${
+                  checked
+                    ? 'bg-slate-950/70 border-slate-800/80 text-slate-500'
+                    : 'bg-slate-800/50 border-slate-700/80 text-slate-100'
+                }"
+              >
+                <div class="mt-0.5 shrink-0">
+                  ${checked
+                    ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>'
+                    : '<i data-lucide="circle" class="w-5 h-5 text-slate-500"></i>'
+                  }
+                </div>
+                <span class="text-sm leading-snug ${checked ? 'line-through' : 'font-medium'}">${topic.text}</span>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-slate-900 rounded-2xl border ${subj.theme.border} overflow-hidden">
+              <div
+                onclick="toggleExpandSubject('${subj.id}')"
+                class="${subj.theme.bg} px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none border-b border-slate-800/60"
+              >
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-black ${subj.theme.text}">${subj.name}</h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${subj.theme.badge}">
+                      ${subj.examDate} • ${subj.examTime}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1">${subj.done} de ${subj.total} concluídos (${subj.percent}%)</p>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-950/60 text-slate-200 border border-white/10 shrink-0">
+                  <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              ${isExpanded ? `
+                <div class="p-4 space-y-4">
+                  <div class="space-y-2.5">${topicsHtml}</div>
+                  <div class="pt-2 border-t border-slate-800">
+                    <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300 mb-1.5">
+                      <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-indigo-400"></i>
+                      Dúvidas / Anotações de ${subj.name}:
+                    </label>
+                    <textarea
+                      rows="2"
+                      oninput="updateNote('${subj.id}', this.value)"
+                      placeholder="Anotar páginas ou dúvidas de ${subj.name}..."
+                      class="w-full text-base sm:text-sm p-3 rounded-xl bg-slate-950 text-slate-100 placeholder:text-slate-500 border border-slate-800 focus:border-indigo-500 focus:outline-none"
+                    >${escapeHtml(state.subjectNotes[subj.id] || '')}</textarea>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+    }
+
+    function renderConteudos(stats) {
+      const pillsHtml = stats.perSubject.map((s) => `
+        <button
+          onclick="selectSubjectFilterTab('${s.id}')"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold border whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
+            state.selectedSubjectTab === s.id
+              ? `${s.theme.accent} text-slate-950 border-transparent`
+              : `${s.theme.bg} ${s.theme.text} ${s.theme.border}`
+          }"
+        >
+          <span>${s.name}</span>
+          <span class="opacity-80">${s.done}/${s.total}</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="text"
+                value="${escapeHtml(state.topicSearch)}"
+                oninput="updateSearch(this.value)"
+                placeholder="Buscar assunto, módulo ou página..."
+                class="w-full pl-9 pr-4 py-2.5 text-base sm:text-sm bg-slate-950 text-slate-100 placeholder:text-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <button
+                onclick="selectSubjectFilterTab('all')"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+                  state.selectedSubjectTab === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'
+                }"
+              >
+                Todas (5)
+              </button>
+              ${pillsHtml}
+            </div>
+          </div>
+
+          <div id="subjects-list-container" class="space-y-4">
+            ${renderSubjectCardsHtml(stats)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCronograma() {
+      const filteredSchedule = DAILY_SCHEDULE.map((day) => {
+        const filteredEvents = day.events.filter((ev) => {
+          if (state.scheduleSubjectFilter !== 'all' && ev.subjectId !== state.scheduleSubjectFilter) return false;
+          if (state.scheduleTypeFilter === 'prova' && ev.type !== 'prova') return false;
+          if (state.scheduleTypeFilter === 'extra' && ev.type !== 'extra') return false;
+          return true;
+        });
+        return { ...day, events: filteredEvents };
+      }).filter((day) => day.events.length > 0);
+
+      const subjPills = SUBJECTS_DATA.map((s) => `
+        <button
+          onclick="setScheduleSubject('${s.id}')"
+          class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 border cursor-pointer ${
+            state.scheduleSubjectFilter === s.id
+              ? `${s.theme.accent} text-slate-950 border-transparent`
+              : `${s.theme.bg} ${s.theme.text} ${s.theme.border}`
+          }"
+        >
+          ${s.name}
+        </button>
+      `).join('');
+
+      const daysHtml = filteredSchedule.length === 0
+        ? `
+          <div class="bg-slate-900 rounded-2xl p-8 text-center border border-slate-800">
+            <p class="text-sm text-slate-400">Nenhum horário com esse filtro.</p>
+            <button onclick="setScheduleSubject('all'); setScheduleType('all');" class="mt-3 text-xs font-bold text-indigo-400 underline cursor-pointer">
+              Mostrar todos os horários
+            </button>
+          </div>
+        `
+        : filteredSchedule.map((day) => {
+            const morningEvents = day.events.filter((e) => e.period === 'Matutino');
+            const afternoonEvents = day.events.filter((e) => e.period === 'Vespertino');
+
+            const renderEvent = (ev) => {
+              const style = getSubjectStyle(ev.subjectId);
+              const isExam = ev.type === 'prova';
+              const isExtra = ev.type === 'extra';
+              return `
+                <div class="p-3 rounded-xl border flex items-center justify-between gap-2.5 ${
+                  isExam
+                    ? 'bg-gradient-to-r from-rose-700 to-red-700 text-white border-rose-400'
+                    : isExtra
+                    ? 'bg-orange-950/75 border-orange-500/80'
+                    : `${style.bg} ${style.border}`
+                }">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-xs font-black px-2 py-1 rounded-lg shrink-0 ${
+                      isExam
+                        ? 'bg-white text-rose-800'
+                        : isExtra
+                        ? 'bg-orange-400 text-slate-950'
+                        : 'bg-slate-950/85 text-slate-100'
+                    }">
+                      ${ev.time}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-extrabold leading-tight ${
+                        isExam ? 'text-white' : isExtra ? 'text-orange-200' : style.text
+                      }">
+                        ${ev.title}
+                      </p>
+                      <p class="text-[11px] mt-0.5 ${
+                        isExam ? 'text-rose-100' : isExtra ? 'text-orange-300 font-semibold' : 'text-slate-400'
+                      }">
+                        ${ev.detail}
+                      </p>
+                    </div>
+                  </div>
+                  ${isExam ? '<span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-300 text-slate-950 shrink-0">PROVA</span>' : ''}
+                  ${isExtra ? '<span class="text-[10px] font-black px-2 py-0.5 rounded bg-orange-400 text-slate-950 shrink-0">NOVO</span>' : ''}
+                </div>
+              `;
             };
 
-            try {
-                hists.W = await fetchK('1w');
-                hists.D = await fetchK('1d');
-                hists['4'] = await fetchK('4h');
-                connectStream(symbol);
-                refreshEngines();
-            } catch (err) {
-                console.error("Erro ao carregar dados:", err);
-                document.getElementById('mainPrice').innerText = "API ERROR";
-            }
-        }
+            return `
+              <div class="bg-slate-900 rounded-2xl border overflow-hidden ${
+                day.hasCoordinationAlert ? 'border-orange-500/70 ring-1 ring-orange-500/30' : 'border-slate-800'
+              }">
+                <div class="px-4 py-3 border-b flex items-center justify-between gap-2 ${
+                  day.hasCoordinationAlert ? 'bg-orange-950/50 border-orange-800/70' : 'bg-slate-800/60 border-slate-800'
+                }">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-xs">${day.date}</span>
+                    <h3 class="font-extrabold text-slate-100 text-sm">${day.dayName}</h3>
+                  </div>
+                  ${day.hasCoordinationAlert
+                    ? '<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-orange-400 text-slate-950"><i data-lucide="bell" class="w-3 h-3"></i> Aula Extra</span>'
+                    : ''
+                  }
+                </div>
 
-        function connectStream(symbol) {
-            ws = new WebSocket(`wss://stream.binance.com:9443/ws/${symbol.toLowerCase()}@kline_1m`);
-            ws.onmessage = (e) => {
-                const data = JSON.parse(e.data);
-                const p = parseFloat(data.k.c);
-                document.getElementById('mainPrice').innerText = p.toLocaleString('pt-BR');
-                ['W', 'D', '4'].forEach(k => { if(hists[k] && hists[k].length) hists[k][hists[k].length-1].c = p; });
-                refreshEngines();
-            };
-        }
-
-        function calculateExtremeTarget(points, baseline) {
-            let countAbove = points.filter(p => p.y > baseline).length;
-            let values = points.map(p => p.y);
-            return (countAbove > points.length / 2) ? Math.max(...values) : Math.min(...values);
-        }
-
-        function runEngine(hist, chart, tid, sid, cid, offsets) {
-            if(!hist || hist.length < 100) return;
-            const pLen = 40, fLen = 40;
-            const step = hist[1].x - hist[0].x;
-
-            const normalize = (d) => { const s = d[0].c; return d.map(v => (v.c - s)/s); };
-            const calcE = (a, b) => { let s = 0; for(let i=0; i<a.length; i++) s += (a[i]-b[i])**2; return s; };
-
-            const getProj = (offset) => {
-                const idx = hist.length - 1 - offset;
-                if (idx < pLen) return null;
-                const cur = normalize(hist.slice(idx - pLen, idx));
-                let bScore = Infinity, bIdx = -1;
-                for(let i=0; i < idx - pLen - fLen - 5; i++) {
-                    const s = calcE(cur, normalize(hist.slice(i, i + pLen)));
-                    if(s < bScore) { bScore = s; bIdx = i; }
-                }
-                if(bIdx === -1) return null;
-                let lV = hist[idx].c, lT = hist[idx].x;
-                const fut = hist.slice(bIdx + pLen, bIdx + pLen + fLen);
-                return { points: [{x: lT, y: lV}, ...fut.map((d, k) => ({ x: lT + ((k+1) * step), y: lV * (d.c / hist[bIdx + pLen - 1].c) }))], baseline: lV };
-            };
-
-            const main = getProj(0);
-            if(!main) return;
-            const mainExtreme = calculateExtremeTarget(main.points, main.baseline);
-            document.getElementById(tid).innerText = `ATUAL: R$ ${mainExtreme.toLocaleString('pt-BR', {maximumFractionDigits:0})}`;
-
-            const traces = offsets.map(o => getProj(o));
-            let minDiff = Infinity, bestIdx = -1;
-            traces.forEach((t, i) => {
-                if(!t) return;
-                const tExt = calculateExtremeTarget(t.points, t.baseline);
-                const diff = Math.abs((mainExtreme - tExt) / mainExtreme);
-                if(diff < minDiff) { minDiff = diff; bestIdx = i; }
-                chart.data.datasets[i+2].borderWidth = 0.5;
-            });
-
-            if(bestIdx !== -1) {
-                chart.data.datasets[bestIdx+2].borderWidth = 2;
-                const convExt = calculateExtremeTarget(traces[bestIdx].points, traces[bestIdx].baseline);
-                const convEl = document.getElementById(cid);
-                convEl.innerText = `CONV: R$ ${convExt.toLocaleString('pt-BR', {maximumFractionDigits:0})}`;
-                convEl.style.color = colors[bestIdx];
-                const dDisplay = ((mainExtreme - calculateExtremeTarget(traces[0].points, traces[0].baseline)) / mainExtreme * 100).toFixed(2);
-                document.getElementById(sid).innerText = `DIF: ${dDisplay}%`;
-            }
-
-            chart.data.datasets[0].data = hist.slice(-80).map(d => ({x: d.x, y: d.c}));
-            chart.data.datasets[1].data = main.points;
-            for(let i=0; i<4; i++) chart.data.datasets[i+2].data = traces[i] ? traces[i].points : [];
-            chart.update('none');
-        }
-
-        function refreshEngines() {
-            if(charts.W) runEngine(hists.W, charts.W, 'targetW', 'diffW', 'convW', [2, 6, 10, 14]);
-            if(charts.D) runEngine(hists.D, charts.D, 'targetD', 'diffD', 'convD', [7, 14, 21, 28]);
-            if(charts['4']) runEngine(hists['4'], charts['4'], 'target4', 'diff4', 'conv4', [8, 16, 24, 32]);
-        }
-
-        function initCharts() {
-            ['W', 'D', '4'].forEach(k => {
-                const canvas = document.getElementById(`chart${k}`);
-                const ds = [
-                    { data: [], borderColor: '#FFF', borderWidth: 1, pointRadius: 0, hitRadius: 30 },
-                    { data: [], borderColor: '#00FF41', borderWidth: 2, borderDash: [2,1], pointRadius: 0, hitRadius: 30 }
-                ];
-                for(let i=0; i<4; i++) ds.push({ data: [], borderColor: colors[i], borderWidth: 0.5, borderDash: [4,2], pointRadius: 0, hitRadius: 30 });
-                charts[k] = new Chart(canvas.getContext('2d'), {
-                    type: 'line', data: { datasets: ds },
-                    options: {
-                        responsive: true, maintainAspectRatio: false, animation: false,
-                        interaction: { mode: 'nearest', intersect: true, axis: 'xy' },
-                        scales: { x: { type: 'time', grid: { display: false } }, y: { position: 'right', grid: { color: '#0a0a0a' } } },
-                        plugins: { legend: { display: false } }
+                <div class="p-4 space-y-4">
+                  <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">☀️ Manhã (Matutino)</h4>
+                    ${morningEvents.length === 0
+                      ? '<p class="text-xs text-slate-400 bg-slate-950/60 p-2.5 rounded-xl border border-dashed border-slate-800">Sem aulas das 5 matérias pela manhã.</p>'
+                      : `<div class="space-y-2">${morningEvents.map(renderEvent).join('')}</div>`
                     }
-                });
+                  </div>
 
-                let state = { drag: false, lx: 0, ly: 0 };
-                canvas.addEventListener('touchstart', e => { if(e.touches.length === 1) { state.drag = true; state.lx = e.touches[0].clientX; state.ly = e.touches[0].clientY; } }, {passive: true});
-                canvas.addEventListener('touchmove', e => {
-                    if(!state.drag || e.touches.length > 1) return;
-                    const s = charts[k].scales;
-                    const dx = ((e.touches[0].clientX - state.lx) / s.x.width) * (s.x.max - s.x.min);
-                    const dy = ((e.touches[0].clientY - state.ly) / s.y.height) * (s.y.max - s.y.min);
-                    charts[k].options.scales.x.min = (charts[k].options.scales.x.min || s.x.min) - dx;
-                    charts[k].options.scales.x.max = (charts[k].options.scales.x.max || s.x.max) - dx;
-                    charts[k].options.scales.y.min = (charts[k].options.scales.y.min || s.y.min) + dy;
-                    charts[k].options.scales.y.max = (charts[k].options.scales.y.max || s.y.max) + dy;
-                    state.lx = e.touches[0].clientX; state.ly = e.touches[0].clientY;
-                    charts[k].update('none');
-                }, {passive: true});
-                canvas.addEventListener('touchend', () => state.drag = false);
-            });
-            startSystem();
-        }
-        window.onload = initCharts;
-    </script>
+                  <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">🌤️ Tarde (Vespertino)</h4>
+                    ${afternoonEvents.length === 0
+                      ? `<p class="text-xs text-emerald-300 bg-emerald-950/30 p-2.5 rounded-xl border border-dashed border-emerald-800/60">${
+                          day.date === '16/12' ? '🎉 Tarde livre! Sem prova à tarde.' : 'Tarde livre para revisar em casa!'
+                        }</p>`
+                      : `<div class="space-y-2">${afternoonEvents.map(renderEvent).join('')}</div>`
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setScheduleType('all')" class="py-2 px-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                state.scheduleTypeFilter === 'all' ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-slate-800 text-slate-300 border-slate-700'
+              }">Tudo</button>
+              <button onclick="setScheduleType('prova')" class="py-2 px-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                state.scheduleTypeFilter === 'prova' ? 'bg-rose-600 text-white border-rose-500' : 'bg-rose-950/60 text-rose-300 border-rose-800'
+              }">Provas (5)</button>
+              <button onclick="setScheduleType('extra')" class="py-2 px-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                state.scheduleTypeFilter === 'extra' ? 'bg-orange-500 text-slate-950 border-orange-400' : 'bg-orange-950/60 text-orange-300 border-orange-800'
+              }">Aula Extra</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+              <button onclick="setScheduleSubject('all')" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${
+                state.scheduleSubjectFilter === 'all' ? 'bg-slate-100 text-slate-950' : 'bg-slate-800 text-slate-300'
+              }">Todas</button>
+              ${subjPills}
+            </div>
+          </div>
+
+          <div class="space-y-4">${daysHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderPlano(stats) {
+      const stagesHtml = HOME_STUDY_PLAN.map((stage) => {
+        const tasksHtml = stage.tasks.map((task) => {
+          const isDone = !!state.completedPlanTasks[task.id];
+          return `
+            <div
+              onclick="togglePlanTask('${task.id}')"
+              class="p-3 rounded-xl border flex items-start gap-3 transition active:scale-[0.99] cursor-pointer ${
+                isDone ? 'bg-slate-950/70 border-slate-800 text-slate-500' : 'bg-slate-800/45 border-slate-700/80 text-slate-100'
+              }"
+            >
+              <div class="mt-0.5 shrink-0">
+                ${isDone
+                  ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>'
+                  : '<i data-lucide="circle" class="w-5 h-5 text-slate-500"></i>'
+                }
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 mb-1">
+                  ${task.subject}
+                </span>
+                <p class="text-xs sm:text-sm leading-relaxed ${isDone ? 'line-through' : 'font-medium'}">${task.text}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="bg-slate-800/50 px-4 py-3 border-b border-slate-800">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-extrabold text-indigo-400 uppercase">${stage.dates}</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${stage.badgeColor}">${stage.badge}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-100 leading-snug">${stage.phase}</h3>
+            </div>
+            <div class="p-4 space-y-2.5">${tasksHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+                Roteiro de Casa
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Metas organizadas na ordem exata das 5 provas.</p>
+            </div>
+            <div class="bg-indigo-950/80 border border-indigo-500/35 px-3 py-1.5 rounded-xl text-center shrink-0">
+              <span class="text-[10px] font-bold text-indigo-300 block">Metas</span>
+              <span class="text-sm font-black text-white">${stats.donePlan}/${stats.totalPlan}</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">${stagesHtml}</div>
+
+          <div class="pt-2 text-center">
+            <button onclick="resetAllChecks()" class="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-400 py-2 px-3 rounded-lg transition cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              Zerar marcações concluídas
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContentOnly() {
+      const stats = getStats();
+      const container = document.getElementById('subjects-list-container');
+      if (container) {
+        container.innerHTML = renderSubjectCardsHtml(stats);
+        lucide.createIcons();
+      }
+    }
+
+    function render() {
+      const stats = getStats();
+      updateHeaderAndNav(stats);
+
+      const main = document.getElementById('app-content');
+      if (state.activeTab === 'dashboard') main.innerHTML = renderDashboard(stats);
+      if (state.activeTab === 'conteudos') main.innerHTML = renderConteudos(stats);
+      if (state.activeTab === 'cronograma') main.innerHTML = renderCronograma();
+      if (state.activeTab === 'plano') main.innerHTML = renderPlano(stats);
+
+      lucide.createIcons();
+    }
+
+    // Inicializar app
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      render();
+    });
+  </script>
 </body>
 </html>
